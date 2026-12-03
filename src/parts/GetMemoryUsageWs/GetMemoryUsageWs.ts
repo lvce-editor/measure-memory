@@ -9,14 +9,15 @@ export const getMemoryUsageWs = async (
     port: Number(debuggingPort),
   })
   try {
-    const { promise, resolve } = Promise.withResolvers()
+    const { promise, resolve } = Promise.withResolvers<{
+      readonly sessionId: string
+    }>()
     client.Target.attachedToTarget(resolve)
     await client.Target.setAutoAttach({
       autoAttach: true,
       flatten: true,
       waitForDebuggerOnStart: true,
     })
-    // @ts-ignore
     const { sessionId } = await promise
     await client.Runtime.enable(sessionId)
     const mem = await client.Runtime.getHeapUsage(sessionId)
