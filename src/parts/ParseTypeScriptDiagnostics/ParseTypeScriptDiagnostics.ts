@@ -1,5 +1,5 @@
 export const parseTypeScriptDiagnostics = (output: string): number => {
-  const match = output.match(/Instantiations:\s+(\d+)/)
+  const match = /Instantiations:\s+(\d+)/.exec(output)
   if (!match) {
     return 0
   }

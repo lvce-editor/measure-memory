@@ -2,7 +2,12 @@ import { expect, test, jest } from '@jest/globals'
 import { MemoryLimitExceededError } from '../src/parts/Errors/Errors.ts'
 
 const mockExeca = {
-  execa: jest.fn(),
+  execa:
+    jest.fn<
+      (
+        ...args: readonly unknown[]
+      ) => Promise<{ exitCode: number; stderr: string; stdout: string }>
+    >(),
 }
 
 jest.unstable_mockModule('execa', () => mockExeca)
@@ -11,7 +16,6 @@ const { measureTypeScriptMemory } =
   await import('../src/parts/MeasureTypeScriptMemory/MeasureTypeScriptMemory.ts')
 
 test('measureTypeScriptMemory - below threshold', async () => {
-  // @ts-ignore
   mockExeca.execa.mockResolvedValue({
     exitCode: 0,
     stderr: '',
@@ -27,7 +31,6 @@ Instantiations: 5000`,
 })
 
 test('measureTypeScriptMemory - exceeds threshold', async () => {
-  // @ts-ignore
   mockExeca.execa.mockResolvedValue({
     exitCode: 0,
     stderr: '',
