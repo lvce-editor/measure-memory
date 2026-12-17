@@ -1,8 +1,4 @@
-export const launchBrowser = async (
-  headless: boolean,
-  remoteDebuggingPort: string,
-  playwrightPath: string,
-) => {
+export const launchBrowser = async (headless: boolean, remoteDebuggingPort: string, playwrightPath: string) => {
   const { chromium } = await import(playwrightPath)
   const browser = await chromium.launch({
     args: [`--remote-debugging-port=${remoteDebuggingPort}`],

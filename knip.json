@@ -2,12 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": [
-        "scripts/build.js",
-        "scripts/computeNodeModulesCacheKey.js",
-        "src/main.ts",
-        "test/**/*.test.ts"
-      ],
+      "entry": ["scripts/build.js", "scripts/computeNodeModulesCacheKey.js", "src/main.ts", "test/**/*.test.ts"],
       "project": ["*.js", "scripts/**/*.js", "src/**/*.ts", "test/**/*.ts"]
     }
   }
