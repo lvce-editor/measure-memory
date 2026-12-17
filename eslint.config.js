@@ -5,11 +5,7 @@ export default defineConfig([
   ...config.default,
   ...config.recommendedActions,
   {
-    ignores: [
-      'packages/text-search-worker/src/textSearchWorkerMain.ts',
-      'src/main.ts',
-      'src/main.d.ts',
-    ],
+    ignores: ['packages/text-search-worker/src/textSearchWorkerMain.ts', 'src/main.ts', 'src/main.d.ts'],
   },
   {
     rules: {

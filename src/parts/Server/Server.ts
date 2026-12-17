@@ -10,11 +10,7 @@ const listen = async (app: Server, port: number): Promise<Server> => {
   return server
 }
 
-export const startServer = async (
-  port: number,
-  workerPath: string,
-  root: string,
-): Promise<Server> => {
+export const startServer = async (port: number, workerPath: string, root: string): Promise<Server> => {
   const app = createApp(workerPath, root)
   const server = await listen(app, port)
   console.log(`Server running at http://localhost:${port}`)

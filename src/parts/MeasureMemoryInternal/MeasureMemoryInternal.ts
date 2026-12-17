@@ -21,10 +21,7 @@ export const measureMemoryInternal = async ({
   playwrightPath: string
   threshold: number
 }) => {
-  const [server, ctx] = await Promise.all([
-    startServer(port, workerPath, root),
-    launchBrowser(headless, remoteDebuggingPort, playwrightPath),
-  ])
+  const [server, ctx] = await Promise.all([startServer(port, workerPath, root), launchBrowser(headless, remoteDebuggingPort, playwrightPath)])
 
   const { browser, page } = ctx
   try {
